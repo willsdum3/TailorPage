@@ -72,7 +72,7 @@ TailorPage/
 │   │   ├── contexts/     # authentication
 │   │   ├── utils/        # recommendation algorithm
 │   │   └── data/         # trending books, authors, celebrity profiles
-│   └── *.sql             # Supabase schema, functions and migration scripts
+│   └── sql/              # Supabase schema, functions, policies and fix scripts
 ├── Dockerfile
 └── nginx.conf
 ```
