@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 TailorPage is a React-based personality quiz application that recommends books based on user personality profiles. The application features:
 
 - **Personality Quiz**: 50-question assessment covering openness, conscientiousness, extraversion, agreeableness, emotional stability, rational thinking, core values, lifestyle, social style, and self-expression
-- **Book Recommendations**: AI-powered book matching system with 1000+ books across multiple genres
+- **Book Recommendations**: Rule-based personality-to-book matching system with 1000+ books across multiple genres
 - **User Authentication**: Clerk authentication with SSO support (Google, Apple, Facebook, Microsoft)
 - **Favorites System**: Users can save recommended books to their personal favorites
 - **Multiple Pages**: Welcome, quiz, results, trending books/authors, celebrity tester, favorites, and learn more sections
