@@ -1,202 +1,82 @@
-# TailorPage 📚
+# TailorPage
 
-A personality-driven book recommendation application that matches readers with their perfect next book based on comprehensive personality profiling.
+**Book recommendations matched to your personality, and a social space to read with people like you.**
 
-## Overview
+🔗 **Live:** [thetailorpage.com](https://thetailorpage.com)
 
-TailorPage combines psychology and literature to deliver personalized book recommendations. Users complete a 50-question personality assessment covering 10 psychological dimensions, and our sophisticated algorithm matches them with books from a curated database of 1000+ titles across all genres.
+Readers take a 50-question personality assessment, get six book recommendations with a reason for each match, and can then join **Tailor Mates**, a social layer of book clubs, discussions and friends matched by personality.
 
 ## Features
 
-### 🧠 Personality Assessment
-- **50-question quiz** covering 10 personality dimensions:
-  - Big Five traits: Openness, Conscientiousness, Extraversion, Agreeableness, Emotional Stability
-  - Additional dimensions: Rational Thinking, Core Values, Lifestyle, Social Style, Self-Expression
-- **Progress persistence** - resume your quiz anytime
-- **Scientifically-informed** scoring system
+### Personality assessment
+- 50 questions on a 5-point Likert scale, covering 10 dimensions:
+  - the Big Five: Openness, Conscientiousness, Extraversion, Agreeableness, Emotional Stability
+  - plus Rational Thinking, Core Values, Lifestyle, Social Style and Self-Expression
+- Results pages that break down strengths and growth areas
 
-### 📖 Smart Recommendations
-- **Personalized matching** using advanced scoring algorithms
-- **Genre diversity** ensuring varied recommendations
-- **1000+ curated books** across all genres and reading preferences
-- **Detailed explanations** for why each book matches your personality
-- **Amazon integration** for easy purchasing
+### Recommendations
+- A catalogue of 1,000+ books across fiction and non-fiction genres
+- Six recommendations per session, each with an explanation of why it fits
+- Book covers and summaries from the Google Books API
+- Favourites, Trending Books, Trending Authors and a Celebrity Tester page
 
-### 👤 User Experience
-- **Clean, modern interface** with responsive design
-- **User authentication** (ready for Supabase integration)
-- **Favorites system** to save your preferred recommendations
-- **Multiple discovery pages**: Trending Books, Trending Authors, Celebrity Tester
-- **Progressive enhancement** - works without JavaScript for core functionality
+### Tailor Mates (social)
+- **Book clubs:** create public or private clubs aimed at particular personality traits and genres; invite members, assign admins, and run polls to pick the next book
+- **Discussions:** threaded conversations about books and themes, with participant tracking and mute settings
+- **Friends:** friend requests, personality-match scores between readers, and direct messaging
+- **Notifications** for invitations, requests and new messages
 
-### 🔄 Dynamic Content
-- **Fresh recommendations** on each session to prevent repetition
-- **Exclusion system** prevents showing previously recommended books
-- **Randomization factor** maintains variety while preserving personality relevance
+## How the matching works
 
-## Technology Stack
+Recommendations come from a rule-based scoring algorithm (`project/src/utils/bookRecommendations.ts`), not a machine-learning model:
 
-### Frontend
-- **React 18** with TypeScript for type-safe development
-- **Vite** for fast development and optimized builds
-- **Tailwind CSS** for responsive, utility-first styling
-- **Lucide React** for consistent iconography
+1. Each book is scored on how well its genres fit the reader's 10 trait scores, using trait-specific weightings (for example, high Openness boosts fantasy and science fiction).
+2. Diversity rules stop the same author or genre repeating in one set.
+3. A controlled amount of randomness keeps sessions fresh while staying relevant.
+4. Books already shown are excluded from later sessions.
 
-### Backend Ready
-- **Supabase** client configured for authentication and database
-- **Mock authentication** currently implemented for development
+## Tech stack
 
-### Development & Deployment
-- **ESLint** with React and TypeScript configurations
-- **Docker** containerization with multi-stage builds
-- **Nginx** for production serving
+| Area | Tools |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, Lucide icons |
+| Backend | Supabase: Postgres, Auth, row-level security, SQL functions (RPC) for clubs, discussions, friends and notifications |
+| External APIs | Google Books API (covers and book info) |
+| Deployment | Vercel; Docker multi-stage build served by Nginx |
+| Tooling | ESLint; AI-assisted development with Cursor and Claude |
 
-## Quick Start
-
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-- Docker (optional, for containerized deployment)
-
-### Local Development
-
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd TailorPage
-   ```
-
-2. **Install dependencies**
-   ```bash
-   cd project/
-   npm install
-   ```
-
-3. **Start development server**
-   ```bash
-   npm run dev
-   ```
-
-4. **Open your browser**
-   ```
-   http://localhost:5173
-   ```
-
-### Docker Deployment (Recommended)
-
-1. **Build the Docker image**
-   ```bash
-   docker build -t tailorpage .
-   ```
-
-2. **Run the container**
-   ```bash
-   docker run -d -p 3000:80 tailorpage 
-   ```
-
-3. **Access the application**
-   ```
-   http://localhost:3000
-   ```
-
-> **Note**: After updating environment variables (like Clerk keys), rebuild the Docker image to pick up changes.
-
-## Development Commands
+## Running it locally
 
 ```bash
-# Docker (Primary workflow)
-docker build -t tailorpage .     # Build image
-docker run -d -p 3000:80 tailorpage # Run container
-
-# Local Development (Alternative)
-cd project/
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run ESLint
+cd project
+npm install
+cp env.example .env   # add your Supabase URL and anon key
+npm run dev           # http://localhost:5173
 ```
 
-## Project Structure
+Or with Docker, from the repository root:
+
+```bash
+docker build -t tailorpage .
+docker run -d -p 3000:80 tailorpage   # http://localhost:3000
+```
+
+## Project structure
 
 ```
 TailorPage/
-├── project/                 # Main React application
+├── project/
 │   ├── src/
-│   │   ├── components/      # React components
-│   │   ├── data/           # Static data (celebrities, trending books)
-│   │   ├── utils/          # Utility functions and algorithms
-│   │   ├── App.tsx         # Main application component
-│   │   ├── types.ts        # TypeScript type definitions
-│   │   └── supabaseClient.ts # Database client configuration
-│   ├── public/             # Static assets
-│   ├── package.json        # Dependencies and scripts
-│   └── vite.config.ts      # Vite configuration
-├── Dockerfile              # Container configuration
-├── CLAUDE.md              # AI assistant documentation
-└── README.md              # This file
+│   │   ├── components/   # pages and UI (quiz, results, clubs, discussions, messaging)
+│   │   ├── services/     # Supabase, Google Books and Tailor Mates logic
+│   │   ├── contexts/     # authentication
+│   │   ├── utils/        # recommendation algorithm
+│   │   └── data/         # trending books, authors, celebrity profiles
+│   └── *.sql             # Supabase schema, functions and migration scripts
+├── Dockerfile
+└── nginx.conf
 ```
 
-## How It Works
+## Author
 
-### Personality Assessment
-The quiz evaluates users across 10 psychological dimensions using a 5-point Likert scale. Questions are carefully designed to assess:
-
-- **Cognitive preferences** (openness, rational thinking)
-- **Behavioral tendencies** (conscientiousness, extraversion)
-- **Interpersonal style** (agreeableness, social style)
-- **Emotional patterns** (emotional stability, self-expression)
-- **Value systems** (core values, lifestyle preferences)
-
-### Recommendation Algorithm
-Our sophisticated matching system:
-
-1. **Scores each book** based on genre alignment with personality traits
-2. **Applies trait-specific weightings** (e.g., high openness → fantasy/sci-fi boost)
-3. **Ensures diversity** by preventing author and genre repetition
-4. **Adds controlled randomization** for variety while maintaining relevance
-5. **Excludes previously recommended books** to keep suggestions fresh
-
-### Genre Matching Examples
-- **High Openness + Low Conscientiousness** → Fantasy, Science Fiction
-- **High Agreeableness + Self-Expression** → Memoirs, Contemporary Fiction
-- **High Rational Thinking + Conscientiousness** → Science, History, Psychology
-- **High Emotional Stability** → Thrillers, Dark Fantasy, Complex Literature
-
-## Contributing
-
-We welcome contributions! Areas for enhancement:
-
-- **Additional books** in the recommendation database
-- **New personality dimensions** for more precise matching
-- **UI/UX improvements** for better user experience
-- **Mobile optimization** for tablet and phone usage
-- **Social features** for sharing recommendations
-- **Reading progress tracking** integration
-
-## Configuration
-
-### Environment Variables
-Currently using mock authentication. For Supabase integration:
-
-```env
-VITE_SUPABASE_URL=your-supabase-url
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
-```
-
-### Customization
-- **Book database**: Edit `src/utils/bookRecommendations.ts`
-- **Personality questions**: Modify questions array in `src/App.tsx`
-- **Styling**: Update Tailwind configuration in `tailwind.config.js`
-- **Scoring algorithm**: Adjust weightings in the `scoreBook` function
-
-## License
-
-[Add your license here]
-
-## Support
-
-For questions, bug reports, or feature requests, please [open an issue](repository-issues-url) or contact the development team.
-
----
-
-**Built with ❤️ for book lovers who want their next great read tailored to their unique personality.**
+Built by [William Dumbili](https://www.linkedin.com/in/william-dumbili-6073032b0), Computer Science (First Class), Kingston University.
