@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="TailorPage logo" width="160"></p>
+
 # TailorPage
 
 **Book recommendations matched to your personality, and a social space to read with people like you.**
@@ -72,7 +74,9 @@ TailorPage/
 │   │   ├── contexts/     # authentication
 │   │   ├── utils/        # recommendation algorithm
 │   │   └── data/         # trending books, authors, celebrity profiles
-│   └── sql/              # Supabase schema, functions, policies and fix scripts
+│   ├── sql/              # Supabase schema, functions, policies and fix scripts
+│   └── dev-tools/        # standalone test and debug pages
+├── docs/                 # setup, deployment and feature notes
 ├── Dockerfile
 └── nginx.conf
 ```
